@@ -1,6 +1,7 @@
 package io.github.henryklayvin.tichamei.service;
 
 import io.github.henryklayvin.tichamei.entity.ChamadoEntity;
+import io.github.henryklayvin.tichamei.entity.StatusChamado;
 import io.github.henryklayvin.tichamei.repository.ChamadoRepository;
 import org.springframework.stereotype.Service;
 
@@ -27,7 +28,7 @@ public class ChamadoService {
         return this.repository.findAll();
     }
 
-    public List<ChamadoEntity> filtrarPorStatus(String status) {
+    public List<ChamadoEntity> filtrarPorStatus(StatusChamado status) {
         return this.repository.findAllByStatus(status);
     }
 

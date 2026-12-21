@@ -24,13 +24,13 @@ public class ChamadoEntity {
     private String emailSolicitante;
 
     @Column(name = "prioridade")
-    private String prioridade;
+    private PrioridadeChamado prioridade;
 
     @Column(name = "status")
-    private String status;
+    private StatusChamado status;
 
     public ChamadoEntity() {
-        this.status = "ABERTO";
+        this.status = StatusChamado.ABERTO;
     }
 
     public UUID getId() {
@@ -73,19 +73,19 @@ public class ChamadoEntity {
         this.emailSolicitante = emailSolicitante;
     }
 
-    public String getPrioridade() {
+    public PrioridadeChamado getPrioridade() {
         return prioridade;
     }
 
-    public void setPrioridade(String prioridade) {
+    public void setPrioridade(PrioridadeChamado prioridade) {
         this.prioridade = prioridade;
     }
 
-    public String getStatus() {
+    public StatusChamado getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(StatusChamado status) {
         this.status = status;
     }
 }

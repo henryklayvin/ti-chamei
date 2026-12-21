@@ -1,6 +1,7 @@
 package io.github.henryklayvin.tichamei.controller;
 
 import io.github.henryklayvin.tichamei.entity.ChamadoEntity;
+import io.github.henryklayvin.tichamei.entity.StatusChamado;
 import io.github.henryklayvin.tichamei.service.ChamadoService;
 import org.springframework.web.bind.annotation.*;
 
@@ -32,7 +33,7 @@ public class ChamadoController {
     }
 
     @GetMapping(params = "status")
-    public List<ChamadoEntity> filtrarPorStatus(@RequestParam("status") String status) {
+    public List<ChamadoEntity> filtrarPorStatus(@RequestParam("status") StatusChamado status) {
         return this.service.filtrarPorStatus(status);
     }
 
