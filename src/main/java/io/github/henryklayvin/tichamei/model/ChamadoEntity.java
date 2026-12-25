@@ -1,4 +1,4 @@
-package io.github.henryklayvin.tichamei.entity;
+package io.github.henryklayvin.tichamei.model;
 
 import jakarta.persistence.*;
 

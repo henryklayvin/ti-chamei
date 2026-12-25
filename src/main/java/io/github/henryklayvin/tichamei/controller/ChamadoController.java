@@ -1,9 +1,11 @@
 package io.github.henryklayvin.tichamei.controller;
 
-import io.github.henryklayvin.tichamei.entity.ChamadoEntity;
-import io.github.henryklayvin.tichamei.entity.StatusChamado;
+import io.github.henryklayvin.tichamei.model.ChamadoEntity;
+import io.github.henryklayvin.tichamei.model.StatusChamado;
 import io.github.henryklayvin.tichamei.service.ChamadoService;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 import java.util.UUID;
@@ -18,8 +20,13 @@ public class ChamadoController {
     }
 
     @PostMapping
-    public ChamadoEntity cadastrarChamado(@RequestBody ChamadoEntity chamado){
-        return this.service.cadastrarChamado(chamado);
+    public ChamadoEntity cadastrarChamado(@RequestBody ChamadoEntity chamado) {
+        try {
+            return this.service.cadastrarChamado(chamado);
+        } catch (IllegalArgumentException e) {
+            var mensagemErro = e.getMessage();
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, mensagemErro);
+        }
     }
 
     @GetMapping("{id}")
@@ -43,9 +50,9 @@ public class ChamadoController {
     }
 
     @PutMapping("{id}/status")
-    public void atualizarStatus(@PathVariable("id") UUID id, @RequestBody ChamadoEntity chamado) {
+    public String atualizarStatus(@PathVariable("id") UUID id, @RequestBody ChamadoEntity chamado) {
         chamado.setId(id);
-        this.service.atualizarStatus(chamado);
+        return this.service.atualizarStatus(chamado);
     }
 
     @DeleteMapping("{id}")
