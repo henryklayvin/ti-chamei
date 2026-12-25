@@ -43,11 +43,21 @@ public class ChamadoService {
         return this.repository.findAllBySolicitante(solicitante);
     }
 
-    public String atualizarStatus(ChamadoEntity entity) {
+    public String atualizarStatus(UUID id, ChamadoEntity chamado) {
 
-        this.repository.save(entity);
+        chamado.setId(id);
 
-        return this.notificadorChamado.notificar(entity);
+        if (this.isStatusConcluido(id)) {
+            return "Este chamado já foi concluido!";
+        }
+
+        this.repository.save(chamado);
+
+        return this.notificadorChamado.notificar(chamado);
+    }
+
+    public Boolean isStatusConcluido(UUID id) {
+        return this.consultarChamadoPorId(id).getStatus().equals(StatusChamado.CONCLUIDO);
     }
 
     public void excluirChamado(UUID id) {

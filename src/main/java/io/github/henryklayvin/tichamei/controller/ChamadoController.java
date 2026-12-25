@@ -51,8 +51,7 @@ public class ChamadoController {
 
     @PutMapping("{id}/status")
     public String atualizarStatus(@PathVariable("id") UUID id, @RequestBody ChamadoEntity chamado) {
-        chamado.setId(id);
-        return this.service.atualizarStatus(chamado);
+        return this.service.atualizarStatus(id, chamado);
     }
 
     @DeleteMapping("{id}")
